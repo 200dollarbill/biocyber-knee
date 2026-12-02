@@ -1,0 +1,22 @@
+# Lazarus / Delphi build output
+lib/
+backup/
+__history/
+__recovery/
+*.o
+*.ppu
+*.compiled
+*.or
+*.lps
+*.exe
+/KneeIdentification/KneeIdentification
+/report/tools/RecordingView/RecordingView
+
+# Temporary files
+.~lock.*
+.fuse_hidden*
+__pycache__/
+*.aux
+*.toc
+*.out
+*.log

@@ -1,0 +1,579 @@
+object Form1: TForm1
+  Left = 100
+  Height = 780
+  Top = 60
+  Width = 1220
+  Caption = 'Knee Joint Passive Parameter Identification'
+  ClientHeight = 780
+  ClientWidth = 1220
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  object pnlTop: TPanel
+    Left = 0
+    Height = 44
+    Top = 0
+    Width = 1220
+    Align = alTop
+    ClientHeight = 44
+    ClientWidth = 1220
+    TabOrder = 0
+    object btnLoad: TButton
+      Left = 8
+      Height = 30
+      Top = 7
+      Width = 90
+      Caption = 'Load Data'
+      OnClick = btnLoadClick
+      TabOrder = 0
+    end
+    object lblTrial: TLabel
+      Left = 108
+      Height = 17
+      Top = 14
+      Width = 36
+      Caption = 'Trial:'
+    end
+    object cbTrial: TComboBox
+      Left = 148
+      Height = 30
+      Top = 7
+      Width = 100
+      ItemHeight = 0
+      Style = csDropDownList
+      OnChange = cbTrialChange
+      TabOrder = 1
+    end
+    object btnSimulate: TButton
+      Left = 258
+      Height = 30
+      Top = 7
+      Width = 90
+      Caption = 'Simulate'
+      OnClick = btnSimulateClick
+      TabOrder = 2
+    end
+    object btnStart: TButton
+      Left = 354
+      Height = 30
+      Top = 7
+      Width = 150
+      Caption = 'Start Identification'
+      OnClick = btnStartClick
+      TabOrder = 3
+    end
+    object btnCheckGrad: TButton
+      Left = 510
+      Height = 30
+      Top = 7
+      Width = 120
+      Caption = 'Check Gradient'
+      OnClick = btnCheckGradClick
+      TabOrder = 4
+    end
+    object btnSave: TButton
+      Left = 646
+      Height = 30
+      Top = 7
+      Width = 100
+      Caption = 'Save Params'
+      OnClick = btnSaveClick
+      TabOrder = 5
+    end
+    object btnRecall: TButton
+      Left = 752
+      Height = 30
+      Top = 7
+      Width = 110
+      Caption = 'Recall Params'
+      OnClick = btnRecallClick
+      TabOrder = 6
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 736
+    Top = 44
+    Width = 310
+    Align = alLeft
+    ClientHeight = 736
+    ClientWidth = 310
+    TabOrder = 1
+    object gbParams: TGroupBox
+      Left = 1
+      Height = 210
+      Top = 1
+      Width = 308
+      Align = alTop
+      Caption = 'Parameters'
+      ClientHeight = 190
+      ClientWidth = 304
+      TabOrder = 0
+      object lblHdrValue: TLabel
+        Left = 50
+        Height = 17
+        Top = 4
+        Width = 40
+        Caption = 'Value'
+      end
+      object lblHdrMu: TLabel
+        Left = 170
+        Height = 17
+        Top = 4
+        Width = 40
+        Caption = 'mu0'
+      end
+      object lblC: TLabel
+        Left = 10
+        Height = 17
+        Top = 32
+        Width = 30
+        Caption = 'c'
+      end
+      object edC: TEdit
+        Left = 50
+        Height = 28
+        Top = 26
+        Width = 110
+        TabOrder = 0
+      end
+      object edMuC: TEdit
+        Left = 170
+        Height = 28
+        Top = 26
+        Width = 120
+        TabOrder = 1
+      end
+      object lblK1: TLabel
+        Left = 10
+        Height = 17
+        Top = 66
+        Width = 30
+        Caption = 'k1'
+      end
+      object edK1: TEdit
+        Left = 50
+        Height = 28
+        Top = 60
+        Width = 110
+        TabOrder = 2
+      end
+      object edMuK1: TEdit
+        Left = 170
+        Height = 28
+        Top = 60
+        Width = 120
+        TabOrder = 3
+      end
+      object lblK2: TLabel
+        Left = 10
+        Height = 17
+        Top = 100
+        Width = 30
+        Caption = 'k2'
+      end
+      object edK2: TEdit
+        Left = 50
+        Height = 28
+        Top = 94
+        Width = 110
+        TabOrder = 4
+      end
+      object edMuK2: TEdit
+        Left = 170
+        Height = 28
+        Top = 94
+        Width = 120
+        TabOrder = 5
+      end
+      object lblFixedK: TLabel
+        Left = 10
+        Height = 17
+        Top = 134
+        Width = 200
+        Caption = 'k3 = 10.5,  k4 = 21.8  (fixed)'
+      end
+      object lblFixedPhi: TLabel
+        Left = 10
+        Height = 17
+        Top = 158
+        Width = 200
+        Caption = 'phi1 = -10 deg,  phi2 = 75 deg  (fixed)'
+      end
+    end
+    object gbBody: TGroupBox
+      Left = 1
+      Height = 100
+      Top = 211
+      Width = 308
+      Align = alTop
+      Caption = 'Body'
+      ClientHeight = 80
+      ClientWidth = 304
+      TabOrder = 1
+      object lblMass: TLabel
+        Left = 10
+        Height = 17
+        Top = 12
+        Width = 80
+        Caption = 'Mass (kg)'
+      end
+      object edMass: TEdit
+        Left = 130
+        Height = 28
+        Top = 6
+        Width = 110
+        TabOrder = 0
+      end
+      object lblLength: TLabel
+        Left = 10
+        Height = 17
+        Top = 46
+        Width = 80
+        Caption = 'Length (m)'
+      end
+      object edLength: TEdit
+        Left = 130
+        Height = 28
+        Top = 40
+        Width = 110
+        TabOrder = 1
+      end
+    end
+    object gbOptimizer: TGroupBox
+      Left = 1
+      Height = 230
+      Top = 311
+      Width = 308
+      Align = alTop
+      Caption = 'Optimizer'
+      ClientHeight = 210
+      ClientWidth = 304
+      TabOrder = 2
+      object lblTau: TLabel
+        Left = 10
+        Height = 17
+        Top = 12
+        Width = 80
+        Caption = 'tau'
+      end
+      object edTau: TEdit
+        Left = 130
+        Height = 28
+        Top = 6
+        Width = 110
+        TabOrder = 0
+      end
+      object lblMaxIter: TLabel
+        Left = 10
+        Height = 17
+        Top = 46
+        Width = 100
+        Caption = 'Max iterations'
+      end
+      object edMaxIter: TEdit
+        Left = 130
+        Height = 28
+        Top = 40
+        Width = 110
+        TabOrder = 1
+      end
+      object lblPerTick: TLabel
+        Left = 10
+        Height = 17
+        Top = 80
+        Width = 100
+        Caption = 'Iterations/tick'
+      end
+      object edPerTick: TEdit
+        Left = 130
+        Height = 28
+        Top = 74
+        Width = 110
+        TabOrder = 2
+      end
+      object lblIter: TLabel
+        Left = 10
+        Height = 17
+        Top = 116
+        Width = 100
+        Caption = 'Iteration: 0'
+      end
+      object lblJ: TLabel
+        Left = 10
+        Height = 17
+        Top = 140
+        Width = 100
+        Caption = 'J: -'
+      end
+      object lblRMS: TLabel
+        Left = 10
+        Height = 17
+        Top = 164
+        Width = 100
+        Caption = 'RMS error: - deg'
+      end
+    end
+  end
+  object pnlRight: TPanel
+    Left = 310
+    Height = 736
+    Top = 44
+    Width = 910
+    Align = alClient
+    ClientHeight = 736
+    ClientWidth = 910
+    TabOrder = 2
+    object gbView: TGroupBox
+      Left = 1
+      Height = 330
+      Top = 1
+      Width = 908
+      Align = alTop
+      Caption = 'Visualization'
+      ClientHeight = 310
+      ClientWidth = 904
+      TabOrder = 0
+      object pnlCam: TPanel
+        Left = 0
+        Height = 40
+        Top = 270
+        Width = 904
+        Align = alBottom
+        ClientHeight = 40
+        ClientWidth = 904
+        TabOrder = 0
+        object lblCam: TLabel
+          Left = 8
+          Height = 17
+          Top = 12
+          Width = 60
+          Caption = 'Camera X'
+        end
+        object edCamX: TEdit
+          Left = 76
+          Height = 28
+          Top = 6
+          Width = 60
+          TabOrder = 0
+        end
+        object lblCamY: TLabel
+          Left = 146
+          Height = 17
+          Top = 12
+          Width = 12
+          Caption = 'Y'
+        end
+        object edCamY: TEdit
+          Left = 164
+          Height = 28
+          Top = 6
+          Width = 60
+          TabOrder = 1
+        end
+        object lblCamZ: TLabel
+          Left = 234
+          Height = 17
+          Top = 12
+          Width = 12
+          Caption = 'Z'
+        end
+        object edCamZ: TEdit
+          Left = 252
+          Height = 28
+          Top = 6
+          Width = 60
+          TabOrder = 2
+        end
+        object btnCamApply: TButton
+          Left = 322
+          Height = 28
+          Top = 6
+          Width = 70
+          Caption = 'Apply'
+          OnClick = btnCamApplyClick
+          TabOrder = 3
+        end
+      end
+    end
+    object pcCharts: TPageControl
+      Left = 1
+      Height = 404
+      Top = 331
+      Width = 908
+      ActivePage = tsAngle
+      Align = alClient
+      TabIndex = 0
+      TabOrder = 1
+      object tsAngle: TTabSheet
+        Caption = 'Angle'
+        object chAngle: TChart
+          Left = 0
+          Height = 370
+          Top = 0
+          Width = 900
+          AxisList = <
+            item
+              Marks.LabelBrush.Style = bsClear
+              Minors = <>
+              Title.LabelFont.Orientation = 900
+              Title.Visible = True
+              Title.Caption = 'Knee angle (deg)'
+              Title.LabelBrush.Style = bsClear
+            end
+            item
+              Alignment = calBottom
+              Marks.LabelBrush.Style = bsClear
+              Minors = <>
+              Title.Visible = True
+              Title.Caption = 'Time (s)'
+              Title.LabelBrush.Style = bsClear
+            end>
+          Legend.Visible = True
+          Title.Text.Strings = (
+            'Measured vs model knee angle'
+          )
+          Title.Visible = True
+          Align = alClient
+          object srMeasured: TLineSeries
+            Title = 'Measured'
+            LinePen.Color = clRed
+          end
+          object srModel: TLineSeries
+            Title = 'Model'
+            LinePen.Color = clBlue
+          end
+        end
+      end
+      object tsJ: TTabSheet
+        Caption = 'Objective J'
+        object chJ: TChart
+          Left = 0
+          Height = 370
+          Top = 0
+          Width = 900
+          AxisList = <
+            item
+              Marks.LabelBrush.Style = bsClear
+              Minors = <>
+              Title.LabelFont.Orientation = 900
+              Title.Visible = True
+              Title.Caption = 'J (rad^2)'
+              Title.LabelBrush.Style = bsClear
+            end
+            item
+              Alignment = calBottom
+              Marks.LabelBrush.Style = bsClear
+              Minors = <>
+              Title.Visible = True
+              Title.Caption = 'Iteration'
+              Title.LabelBrush.Style = bsClear
+            end>
+          Title.Text.Strings = (
+            'Objective function J = 1/2 sum e^2'
+          )
+          Title.Visible = True
+          Align = alClient
+          object srJ: TLineSeries
+            Title = 'J'
+            LinePen.Color = clBlue
+          end
+        end
+      end
+      object tsParams: TTabSheet
+        Caption = 'Parameters'
+        object chParams: TChart
+          Left = 0
+          Height = 370
+          Top = 0
+          Width = 900
+          AxisList = <
+            item
+              Marks.LabelBrush.Style = bsClear
+              Minors = <>
+              Title.LabelFont.Orientation = 900
+              Title.Visible = True
+              Title.Caption = 'p / p0'
+              Title.LabelBrush.Style = bsClear
+            end
+            item
+              Alignment = calBottom
+              Marks.LabelBrush.Style = bsClear
+              Minors = <>
+              Title.Visible = True
+              Title.Caption = 'Iteration'
+              Title.LabelBrush.Style = bsClear
+            end>
+          Legend.Visible = True
+          Title.Text.Strings = (
+            'Parameters relative to initial guess'
+          )
+          Title.Visible = True
+          Align = alClient
+          object srP0: TLineSeries
+            Title = 'c'
+            LinePen.Color = clRed
+          end
+          object srP1: TLineSeries
+            Title = 'k1'
+            LinePen.Color = clBlue
+          end
+          object srP2: TLineSeries
+            Title = 'k2'
+            LinePen.Color = clGreen
+          end
+        end
+      end
+      object tsGrad: TTabSheet
+        Caption = 'Gradient'
+        object sgGrad: TStringGrid
+          Left = 0
+          Height = 370
+          Top = 0
+          Width = 900
+          Align = alClient
+          ColCount = 4
+          DefaultColWidth = 180
+          FixedCols = 0
+          RowCount = 4
+          TabOrder = 0
+        end
+      end
+    end
+  end
+  object tmrOpt: TTimer
+    Enabled = False
+    Interval = 20
+    OnTimer = tmrOptTimer
+    Left = 1100
+    Top = 8
+  end
+  object tmrPlay: TTimer
+    Enabled = False
+    Interval = 47
+    OnTimer = tmrPlayTimer
+    Left = 1140
+    Top = 8
+  end
+  object dlgOpen: TOpenDialog
+    Title = 'Open pendulum test data'
+    Filter = 'Data files (*.dat;*.DAT;*.txt)|*.dat;*.DAT;*.txt|All files|*'
+    Left = 1060
+    Top = 8
+  end
+  object dlgParamsOpen: TOpenDialog
+    Title = 'Recall parameters'
+    DefaultExt = '.txt'
+    Filter = 'Parameter files (*.txt)|*.txt|All files|*'
+    Left = 1020
+    Top = 8
+  end
+  object dlgParamsSave: TSaveDialog
+    Title = 'Save parameters'
+    DefaultExt = '.txt'
+    FileName = 'parameters.txt'
+    Filter = 'Parameter files (*.txt)|*.txt|All files|*'
+    Left = 980
+    Top = 8
+  end
+end
